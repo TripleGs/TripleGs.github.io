@@ -448,7 +448,7 @@
                 icons.forEach(i => i.setAttribute('aria-current', String(i.dataset.section === e.target.id)));
             });
         }, { rootMargin: '-45% 0px -45% 0px' });
-        ['roam', 'natalie'].forEach(id => io.observe(document.getElementById(id)));
+        ['roam', 'everworlds', 'natalie', 'cnc'].forEach(id => io.observe(document.getElementById(id)));
     }
 
     /* ======================================================== small things */

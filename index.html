@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Joseph Goss</title>
-    <meta name="description" content="Joseph Goss — Roam Community and Natalie's Journal: Second Story.">
+    <meta name="description" content="Joseph Goss — Roam Community, Everworlds, Natalie's Journal: Second Story and Adam Goss CNC Woodcraft.">
     <meta name="theme-color" content="#050608">
     <meta property="og:title" content="Joseph Goss">
-    <meta property="og:description" content="Roam Community & Natalie's Journal: Second Story">
+    <meta property="og:description" content="Roam Community, Everworlds, Natalie's Journal: Second Story & Adam Goss CNC Woodcraft">
     <!-- Joseph's icon: the rock photo, in a circle -->
     <link rel="icon" type="image/png" sizes="64x64" href="assets/icon/favicon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
@@ -24,7 +24,9 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ew.css">
     <link rel="stylesheet" href="njl.css">
+    <link rel="stylesheet" href="cnc.css">
 </head>
 
 <body>
@@ -35,8 +37,12 @@
         <a class="tb-name" href="#top">Joseph Goss</a>
         <a class="tb-icon" href="#roam" aria-label="Roam Community" data-section="roam"><img
                 src="assets/roam/logo.webp" alt=""></a>
+        <a class="tb-icon tb-icon--ew" href="#everworlds" aria-label="Everworlds" data-section="everworlds"><img
+                src="assets/ew/logo.svg" alt=""></a>
         <a class="tb-icon" href="#natalie" aria-label="Natalie's Journal: Second Story" data-section="natalie"><img
                 src="assets/nataliesjournal_icon.webp" alt=""></a>
+        <a class="tb-icon tb-icon--cnc" href="#cnc" aria-label="Adam Goss CNC Woodcraft" data-section="cnc"><img
+                src="assets/cnc/icon.webp" alt=""></a>
     </nav>
 
     <!-- ============================================================ HERO -->
@@ -73,10 +79,18 @@
                         <img src="assets/roam/logo.webp" alt="" width="76" height="76">
                         <span class="tip" aria-hidden="true">Roam Community</span>
                     </a>
+                    <a class="bubble bubble-biz bubble-biz--ew mag" href="#everworlds" aria-label="Everworlds" style="--i:5">
+                        <img src="assets/ew/logo.svg" alt="" width="76" height="76">
+                        <span class="tip" aria-hidden="true">Everworlds</span>
+                    </a>
                     <a class="bubble bubble-biz mag" href="#natalie" aria-label="Natalie's Journal: Second Story"
-                        style="--i:5">
+                        style="--i:6">
                         <img src="assets/nataliesjournal_icon.webp" alt="" width="76" height="76">
                         <span class="tip" aria-hidden="true">Natalie's Journal</span>
+                    </a>
+                    <a class="bubble bubble-biz bubble-biz--cnc mag" href="#cnc" aria-label="Adam Goss CNC Woodcraft" style="--i:7">
+                        <img src="assets/cnc/icon.webp" alt="" width="76" height="76">
+                        <span class="tip" aria-hidden="true">Adam Goss CNC Woodcraft</span>
                     </a>
                 </div>
             </nav>
@@ -138,6 +152,73 @@
             </div>
         </section>
 
+        <!-- ============================================== EVERWORLDS -->
+        <!-- everworlds.online's hero, brought over: ew.css + ew.js, with the game's own
+             character renderer (assets/ew/engine, copied from the game) -->
+        <section class="ew" id="everworlds" aria-label="Everworlds">
+            <!-- a little night-time world; the ground breaks when you click it (ew.js) -->
+            <canvas class="ew-canvas" aria-hidden="true"></canvas>
+
+            <!-- the game's gem counter: gems the character picks up (ew.js) -->
+            <div class="ew-haul" aria-live="polite" hidden>
+                <svg class="ew-gem" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect x="2" y="0" width="6" height="1" fill="#68efe3" />
+                    <rect x="1" y="1" width="1" height="1" fill="#68efe3" />
+                    <rect x="2" y="1" width="2" height="1" fill="#e6fffb" />
+                    <rect x="4" y="1" width="5" height="1" fill="#68efe3" />
+                    <rect x="0" y="2" width="10" height="1" fill="#68efe3" />
+                    <rect x="0" y="3" width="10" height="1" fill="#2bb3a8" />
+                    <rect x="1" y="4" width="4" height="1" fill="#2bb3a8" />
+                    <rect x="5" y="4" width="1" height="1" fill="#4fd8cc" />
+                    <rect x="6" y="4" width="3" height="1" fill="#2bb3a8" />
+                    <rect x="2" y="5" width="3" height="1" fill="#2bb3a8" />
+                    <rect x="5" y="5" width="1" height="1" fill="#4fd8cc" />
+                    <rect x="6" y="5" width="2" height="1" fill="#2bb3a8" />
+                    <rect x="3" y="6" width="4" height="1" fill="#2bb3a8" />
+                    <rect x="4" y="7" width="2" height="1" fill="#2bb3a8" />
+                </svg>
+                <span class="ew-haul-count">0</span>
+            </div>
+
+            <div class="ew-inner reveal">
+                <p class="ew-label">A 2D block game &middot; Web now<span class="ew-more"> &middot; iOS &amp; Android soon</span></p>
+                <!-- each letter shows a block through it as the cursor passes (ew.js sets --h) -->
+                <h2 class="ew-name" aria-label="Everworlds"><span
+                        class="ew-ch" style="--n:0; --img:url(assets/ew/blocks/dirt.webp)" aria-hidden="true">E</span><span
+                        class="ew-ch" style="--n:1; --img:url(assets/ew/blocks/water.webp)" aria-hidden="true">v</span><span
+                        class="ew-ch" style="--n:2; --img:url(assets/ew/blocks/wood.webp)" aria-hidden="true">e</span><span
+                        class="ew-ch" style="--n:3; --img:url(assets/ew/blocks/lava.webp)" aria-hidden="true">r</span><span
+                        class="ew-ch" style="--n:4; --img:url(assets/ew/blocks/stone.webp)" aria-hidden="true">w</span><span
+                        class="ew-ch" style="--n:5; --img:url(assets/ew/blocks/lava_rock.webp)" aria-hidden="true">o</span><span
+                        class="ew-ch" style="--n:6; --img:url(assets/ew/blocks/dirt.webp)" aria-hidden="true">r</span><span
+                        class="ew-ch" style="--n:7; --img:url(assets/ew/blocks/water.webp)" aria-hidden="true">l</span><span
+                        class="ew-ch" style="--n:8; --img:url(assets/ew/blocks/wood.webp)" aria-hidden="true">d</span><span
+                        class="ew-ch" style="--n:9; --img:url(assets/ew/blocks/lava.webp)" aria-hidden="true">s</span></h2>
+                <p class="ew-intro">Break blocks, plant a seed of anything, and build a world worth visiting.</p>
+
+                <div class="ew-actions">
+                    <a class="btn ew-btn mag" href="https://everworlds.online" target="_blank" rel="noopener">
+                        everworlds.online
+                        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                    </a>
+                    <a class="btn ew-btn-ghost mag" href="https://everworlds.online/play/" target="_blank" rel="noopener">Play in your browser</a>
+                </div>
+                <div class="ew-stores">
+                    <span class="ew-store" title="Coming soon">
+                        <i class="fa-brands fa-apple" aria-hidden="true"></i>
+                        <span><small>Coming soon to the</small>App Store</span>
+                    </span>
+                    <span class="ew-store" title="Coming soon">
+                        <i class="fa-brands fa-google-play" aria-hidden="true"></i>
+                        <span><small>Coming soon to</small>Google Play</span>
+                    </span>
+                </div>
+            </div>
+            <p class="ew-hint" aria-hidden="true">psst&hellip; click the ground</p>
+        </section>
+
         <!-- ================================================== NATALIE -->
         <!-- Same component as Natalie's Shopify links page: njl.css + njl.js -->
         <section class="njl njl--blush" id="natalie" aria-label="Natalie's Journal: Second Story" data-njl>
@@ -177,6 +258,43 @@
                 <p class="njl-hint" aria-hidden="true">psst&hellip; try cutting out a circle</p>
             </div>
         </section>
+
+        <!-- ============================================== CNC WOODCRAFT -->
+        <!-- the top of adamgosscncwoodcraft.web.app, brought over: cnc.css + cnc.js. White
+             board with live wood grain, letters that fill with photos of his work, and the
+             laser engraving. -->
+        <section class="cnc" id="cnc" aria-label="Adam Goss CNC Woodcraft">
+            <canvas class="cnc-board" aria-hidden="true"></canvas>
+
+            <div class="cnc-hero">
+                <span class="cnc-badge mag"><img src="assets/cnc/icon.webp" alt="" width="88" height="88"></span>
+
+                <!-- each letter fills with a photo of the work as the cursor passes (cnc.js) -->
+                <h2 class="cnc-name" aria-label="Adam Goss CNC Wood Craft">
+                    <span class="cnc-line"><span class="cnc-word">Adam</span> <span class="cnc-word">Goss</span></span>
+                    <span class="cnc-line"><span class="cnc-word">CNC</span> <span class="cnc-word">Wood</span> <span class="cnc-word">Craft</span></span>
+                </h2>
+
+                <!-- a red laser traces each letter of this line and burns it into the board (cnc.js) -->
+                <p class="cnc-engrave"><span class="cnc-engrave-text">Custom made the way you want it</span></p>
+
+                <div class="cnc-actions">
+                    <a class="btn cnc-btn mag" href="https://adamgosscncwoodcraft.web.app/" target="_blank" rel="noopener">
+                        adamgosscncwoodcraft.web.app
+                        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                    <a class="btn cnc-btn-ghost mag" href="https://adamgosscncwoodcraft.web.app/#contact" target="_blank" rel="noopener">Commission a piece</a>
+                </div>
+                <div class="socials center cnc-socials">
+                    <a class="social mag" style="--hc:linear-gradient(45deg,#f9b233,#e1306c 50%,#833ab4)"
+                        href="https://www.instagram.com/adamgosscncwoodcraft/" target="_blank" rel="noopener"
+                        aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a class="social mag" style="--hc:#2e1c10" href="mailto:adamgosscncwoodcraft@gmail.com"
+                        aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+        </section>
     </main>
 
     <footer class="foot">
@@ -184,7 +302,12 @@
     </footer>
 
     <script src="script.js"></script>
+    <!-- Everworlds' character and its renderer, copied from the game (engine/), then the section -->
+    <script src="assets/ew/engine/character.js"></script>
+    <script src="assets/ew/engine/figure.js"></script>
+    <script src="ew.js"></script>
     <script src="njl.js"></script>
+    <script src="cnc.js"></script>
 </body>
 
 </html>
