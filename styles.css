@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Joseph Goss — one page: name, Roam Community, Everworlds (ew.css),
+   Joseph Goss — one page: name, Roam Community, Joe Questing (jq.css) and
+   its 3D models (minis.css), Everworlds (ew.css),
    Natalie's Journal: Second Story (njl.css), Adam Goss CNC Woodcraft (cnc.css).
 
    FONTS — each business is set in its own brand's faces:
@@ -182,6 +183,12 @@ figure {
 
 .tb-icon:hover {
     transform: scale(1.1);
+}
+
+/* Joe Questing's logo is a little round pixel badge: kept crisp. */
+.tb-icon--jq img,
+.bubble-biz--jq img {
+    image-rendering: pixelated;
 }
 
 /* Everworlds' logo is pixel art on nothing: it sits on the game's night sky.

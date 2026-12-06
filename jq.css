@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Joe Questing — the hero of joequesting.com, brought over as a section.
+
+   Copied from JoeQuesting/site.css (the hero), with every class prefixed
+   jq- so nothing here touches the rest of the page. A pixel-art mountain,
+   snowing, with the logo's sword stuck in a stone (jq.js draws it).
+   Type: Press Start 2P and VT323, as on joequesting.com.
+   ========================================================================== */
+
+.jq {
+    --jq-sky: #469dbe;
+    --jq-gold: #f5d90a;
+    --jq-pixel: "Press Start 2P", ui-monospace, monospace;
+    --jq-vt: "VT323", ui-monospace, monospace;
+
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--jq-sky);
+    font-family: var(--jq-vt);
+}
+
+/* drawn at a low resolution and scaled up with hard edges (jq.js sizes it) */
+.jq-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -2;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    touch-action: manipulation;
+}
+
+/* clicks fall through the empty parts to the canvas (and the sword) */
+.jq-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 16px 16vh;
+    pointer-events: none;
+}
+
+.jq-inner a {
+    pointer-events: auto;
+}
+
+/* the logo, always at a whole multiple of its 119 × 25 pixels */
+.jq-logo {
+    position: relative;
+    width: 714px;
+    margin: 0 auto;
+}
+
+.jq-logo img {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 0 rgba(10, 30, 50, .35));
+}
+
+/* a glint that runs across the letters only (the logo is its own mask) */
+.jq-logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .95) 46%, rgba(255, 255, 255, .95) 50%, transparent 56%) no-repeat;
+    background-size: 300% 100%;
+    -webkit-mask: url(assets/jq/name_logo.png) center / 100% 100% no-repeat;
+    mask: url(assets/jq/name_logo.png) center / 100% 100% no-repeat;
+    animation: jq-glint 4.5s steps(24) infinite 1.4s;
+}
+
+/* pulling the sword makes the logo flare */
+.jq-logo.worthy img {
+    animation: jq-worthy 1.2s steps(8);
+}
+
+@keyframes jq-glint {
+    0% { background-position: 150% 0; }
+    40%, 100% { background-position: -50% 0; }
+}
+
+@keyframes jq-worthy {
+    0%, 100% { filter: drop-shadow(0 6px 0 rgba(10, 30, 50, .35)); }
+    20% { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 18px #fff6a0) brightness(1.5); translate: 0 -6px; }
+    60% { filter: drop-shadow(0 0 10px #fff6a0) brightness(1.2); }
+}
+
+.jq-tagline {
+    margin-top: 22px;
+    font-family: var(--jq-pixel);
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 2px 2px 0 #1d5b78;
+}
+
+.jq-intro {
+    margin: 16px auto 0;
+    max-width: 30ch;
+    font-size: 26px;
+    line-height: 1.1;
+    color: #eaf6fc;
+    text-shadow: 2px 2px 0 rgba(20, 70, 100, .6);
+}
+
+.jq-links {
+    margin-top: clamp(24px, 4.5vh, 40px);
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* round glass buttons */
+.jq-btn {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    color: #fff;
+    background: rgba(8, 34, 54, .28);
+    border: 1px solid rgba(255, 255, 255, .38);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: translate .35s var(--ease), background .25s, color .25s, border-color .25s, transform .3s var(--ease);
+}
+
+.jq-btn:hover,
+.jq-btn:focus-visible {
+    background: #fff;
+    color: #1d5f80;
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+/* joequesting.com: the site's own round pixel logo */
+.jq-btn--site img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    image-rendering: pixelated;
+}
+
+.jq-tip {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    translate: -50% -4px;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-family: var(--joe);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    background: rgba(255, 255, 255, .95);
+    color: #0b2333;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, translate .2s var(--ease);
+}
+
+.jq-btn:hover .jq-tip,
+.jq-btn:focus-visible .jq-tip {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+/* "WORTHY!" over the sword when it comes out (jq.js places it) */
+.jq-pop {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    font-family: var(--jq-pixel);
+    font-size: 16px;
+    color: var(--jq-gold);
+    text-shadow: 3px 3px 0 #5a4500, 0 0 14px rgba(255, 240, 150, .7);
+    white-space: nowrap;
+    translate: -50% 0;
+    animation: jq-pop-up 1.8s steps(12) forwards;
+}
+
+@keyframes jq-pop-up {
+    0% { opacity: 0; transform: translateY(10px) scale(.6); }
+    15% { opacity: 1; transform: translateY(0) scale(1.15); }
+    25% { transform: scale(1); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-30px); }
+}
+
+/* "click me!" beside the sword (jq.js places it at the sword's grip) */
+.jq-sword-tip {
+    position: absolute;
+    z-index: 2;
+    translate: calc(-100% - 12px) -50%;
+    padding: 8px 10px 7px;
+    border: 0;
+    border-radius: 9px;
+    font-family: var(--jq-pixel);
+    font-size: 9px;
+    line-height: 1;
+    white-space: nowrap;
+    color: #1d5f80;
+    background: #fff;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45);
+    cursor: pointer;
+    animation: jq-nudge 1.6s ease-in-out infinite;
+    transition: opacity .3s, scale .3s var(--ease);
+}
+
+/* a little point, aimed at the sword */
+.jq-sword-tip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -5px;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    border-radius: 2px;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.jq-sword-tip:hover {
+    color: #fff;
+    background: var(--jq-sky);
+}
+
+.jq-sword-tip.hide {
+    opacity: 0;
+    scale: .6;
+    pointer-events: none;
+}
+
+@keyframes jq-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-5px); }
+}
+
+.jq-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    translate: -50% 0;
+    z-index: 1;
+    pointer-events: none;
+    font-family: var(--roam-mono);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .5);
+    white-space: nowrap;
+}
+
+.jq a:focus-visible,
+.jq button:focus-visible {
+    outline: 3px solid var(--jq-gold);
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .jq-logo { width: 595px; }
+}
+
+@media (max-width: 720px) {
+    .jq-logo { width: 476px; }
+}
+
+@media (max-width: 560px) {
+    .jq-logo { width: 357px; }
+
+    .jq-tagline { font-size: 9px; }
+
+    .jq-intro { font-size: 22px; }
+
+    .jq-links { gap: 10px; }
+
+    .jq-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+    }
+
+    .jq-hint { display: none; }
+}
+
+@media (max-width: 380px) {
+    .jq-logo { width: 238px; }
+}

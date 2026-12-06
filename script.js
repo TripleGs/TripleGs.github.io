@@ -445,10 +445,10 @@
         const io = new IntersectionObserver(entries => {
             entries.forEach(e => {
                 if (!e.isIntersecting) return;
-                icons.forEach(i => i.setAttribute('aria-current', String(i.dataset.section === e.target.id)));
+                icons.forEach(i => i.setAttribute('aria-current', String(i.dataset.section.split(' ').includes(e.target.id))));
             });
         }, { rootMargin: '-45% 0px -45% 0px' });
-        ['roam', 'everworlds', 'natalie', 'cnc'].forEach(id => io.observe(document.getElementById(id)));
+        ['roam', 'joequesting', 'everworlds', 'models', 'natalie', 'cnc'].forEach(id => io.observe(document.getElementById(id)));
     }
 
     /* ======================================================== small things */

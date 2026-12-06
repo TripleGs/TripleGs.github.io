@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Joseph Goss</title>
-    <meta name="description" content="Joseph Goss — Roam Community, Everworlds, Natalie's Journal: Second Story and Adam Goss CNC Woodcraft.">
+    <meta name="description" content="Joseph Goss — Roam Community, Joe Questing, Everworlds, Natalie's Journal: Second Story and Adam Goss CNC Woodcraft.">
     <meta name="theme-color" content="#050608">
     <meta property="og:title" content="Joseph Goss">
-    <meta property="og:description" content="Roam Community, Everworlds, Natalie's Journal: Second Story & Adam Goss CNC Woodcraft">
+    <meta property="og:description" content="Roam Community, Joe Questing, Everworlds, Natalie's Journal: Second Story & Adam Goss CNC Woodcraft">
     <!-- Joseph's icon: the rock photo, in a circle -->
     <link rel="icon" type="image/png" sizes="64x64" href="assets/icon/favicon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
@@ -20,11 +20,13 @@
          fonts (the shop's body/wordmark face and its "Second Story" script). Roam's Archivo,
          Public Sans and IBM Plex Mono are served from assets/fonts — see styles.css. -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Dancing+Script:wght@400..700&family=Inter:wght@400..700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Dancing+Script:wght@400..700&family=Inter:wght@400..700&family=Press+Start+2P&family=VT323&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="jq.css">
     <link rel="stylesheet" href="ew.css">
+    <link rel="stylesheet" href="minis.css">
     <link rel="stylesheet" href="njl.css">
     <link rel="stylesheet" href="cnc.css">
 </head>
@@ -37,6 +39,8 @@
         <a class="tb-name" href="#top">Joseph Goss</a>
         <a class="tb-icon" href="#roam" aria-label="Roam Community" data-section="roam"><img
                 src="assets/roam/logo.webp" alt=""></a>
+        <a class="tb-icon tb-icon--jq" href="#joequesting" aria-label="Joe Questing" data-section="joequesting models"><img
+                src="assets/jq/logo.png" alt=""></a>
         <a class="tb-icon tb-icon--ew" href="#everworlds" aria-label="Everworlds" data-section="everworlds"><img
                 src="assets/ew/logo.svg" alt=""></a>
         <a class="tb-icon" href="#natalie" aria-label="Natalie's Journal: Second Story" data-section="natalie"><img
@@ -83,6 +87,10 @@
                     <a class="bubble bubble-biz mag" href="#roam" aria-label="Roam Community" style="--i:4">
                         <img src="assets/roam/logo.webp" alt="" width="76" height="76">
                         <span class="tip" aria-hidden="true">Roam Community</span>
+                    </a>
+                    <a class="bubble bubble-biz bubble-biz--jq mag" href="#joequesting" aria-label="Joe Questing" style="--i:4.5">
+                        <img src="assets/jq/logo.png" alt="" width="76" height="76">
+                        <span class="tip" aria-hidden="true">Joe Questing</span>
                     </a>
                     <a class="bubble bubble-biz bubble-biz--ew mag" href="#everworlds" aria-label="Everworlds" style="--i:5">
                         <img src="assets/ew/logo.svg" alt="" width="76" height="76">
@@ -157,6 +165,42 @@
             </div>
         </section>
 
+        <!-- ============================================= JOE QUESTING -->
+        <!-- joequesting.com's hero, brought over: jq.css + jq.js. A pixel-art
+             mountain, snowing, with the logo's sword in a stone: click it and
+             it dives down to Everworlds. -->
+        <section class="jq" id="joequesting" aria-label="Joe Questing">
+            <canvas class="jq-canvas" aria-hidden="true"></canvas>
+            <div class="jq-inner reveal">
+                <h2 class="jq-logo"><img src="assets/jq/name_logo.png" alt="Joe Questing" width="119" height="25"></h2>
+                <p class="jq-tagline">Crafted with pixels and passion</p>
+                <p class="jq-intro">Games and 3D prints from my side quests.</p>
+                <nav class="jq-links" aria-label="Joe Questing links">
+                    <a class="jq-btn jq-btn--site mag" href="https://joequesting.com" target="_blank" rel="noopener"
+                        aria-label="joequesting.com">
+                        <img src="assets/jq/logo.png" alt="" width="48" height="48">
+                        <span class="jq-tip" aria-hidden="true">joequesting.com</span>
+                    </a>
+                    <a class="jq-btn mag" href="https://makerworld.com/en/@josephgoss123" target="_blank" rel="noopener"
+                        aria-label="MakerWorld">
+                        <i class="fa-solid fa-cube"></i>
+                        <span class="jq-tip" aria-hidden="true">MakerWorld</span>
+                    </a>
+                    <a class="jq-btn mag" href="https://www.youtube.com/@josephgoss766" target="_blank" rel="noopener"
+                        aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span class="jq-tip" aria-hidden="true">YouTube</span>
+                    </a>
+                    <a class="jq-btn mag" href="https://www.instagram.com/joequesting/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span class="jq-tip" aria-hidden="true">Instagram</span>
+                    </a>
+                </nav>
+            </div>
+            <p class="jq-hint" aria-hidden="true">psst&hellip; pull the sword</p>
+        </section>
+
         <!-- ============================================== EVERWORLDS -->
         <!-- everworlds.online's hero, brought over: ew.css + ew.js, with the game's own
              character renderer (assets/ew/engine, copied from the game) -->
@@ -222,6 +266,62 @@
                 </div>
             </div>
             <p class="ew-hint" aria-hidden="true">psst&hellip; click the ground</p>
+        </section>
+
+        <!-- ================================================= 3D MODELS -->
+        <!-- Joe Questing's 3D models, brought over from joequesting.com: minis.css +
+             minis.js. D&D-inspired clickers on a candlelit table, with motes of magic in the air. Each is a 360°
+             render of the real print-ready 3MF (models.js): drag to turn it,
+             press and hold to push it into its base. -->
+        <section class="models" id="models" aria-label="3D Models">
+            <canvas class="motes" aria-hidden="true"></canvas>
+
+            <div class="models-inner">
+                <header class="models-head reveal">
+                    <p class="m-label">3D prints &middot; D&amp;D-inspired &middot; Fidget clickers</p>
+                    <h2 class="m-title">3D Models</h2>
+                    <p class="m-intro">Clickers of heroes and critters. All models are painted for the AMS
+                        and available on MakerWorld / Bambu Lab.</p>
+                </header>
+
+                <div class="party">
+                    <article class="mini reveal" style="--c:#8a3ffc; --a:#ffd166; --d:0" data-model="wizard">
+                        <div class="mini-stage" tabindex="0" role="button"
+                            aria-label="The Wizard clicker. Drag to turn, click to press.">
+                            <div class="mini-glow" aria-hidden="true"></div>
+                            <div class="mini-sprite" aria-hidden="true"></div>
+                        </div>
+                        <h3 class="mini-name">The Wizard</h3>
+                    </article>
+                    <article class="mini reveal" style="--c:#2dc653; --a:#f4c430; --d:1" data-model="dragon">
+                        <div class="mini-stage" tabindex="0" role="button"
+                            aria-label="Baby Dragon clicker. Drag to turn, click to press.">
+                            <div class="mini-glow" aria-hidden="true"></div>
+                            <div class="mini-sprite" aria-hidden="true"></div>
+                        </div>
+                        <h3 class="mini-name">Baby Dragon</h3>
+                    </article>
+                    <article class="mini reveal" style="--c:#fec600; --a:#f7e6de; --d:2" data-model="bunny">
+                        <div class="mini-stage" tabindex="0" role="button"
+                            aria-label="Unicorn Bunny clicker. Drag to turn, click to press.">
+                            <div class="mini-glow" aria-hidden="true"></div>
+                            <div class="mini-sprite" aria-hidden="true"></div>
+                        </div>
+                        <h3 class="mini-name">Unicorn Bunny</h3>
+                    </article>
+                </div>
+
+                <div class="m-actions reveal">
+                    <a class="btn m-btn mag" href="https://makerworld.com/en/@josephgoss123" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                        Get them on MakerWorld
+                        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <p class="m-hint" aria-hidden="true">psst&hellip; drag to turn &middot; click to click</p>
         </section>
 
         <!-- ================================================== NATALIE -->
@@ -311,6 +411,9 @@
     <script src="assets/ew/engine/character.js"></script>
     <script src="assets/ew/engine/figure.js"></script>
     <script src="ew.js"></script>
+    <!-- Joe Questing's section and its 3D models (from joequesting.com) -->
+    <script src="jq.js"></script>
+    <script src="minis.js"></script>
     <script src="njl.js"></script>
     <script src="cnc.js"></script>
 </body>
